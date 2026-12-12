@@ -1,11 +1,10 @@
 # Core dependencies
-gradio
+gradio==6.33.0
 openai
 python-dotenv
 
 # CrewAI framework
-crewai
-langchain-openai
+crewai==1.15.52
 
 # Utilities
 pillow

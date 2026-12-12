@@ -1,3 +1,18 @@
+---
+title: Draw Agents
+emoji: 🤖
+colorFrom: indigo
+colorTo: blue
+sdk: gradio
+sdk_version: 6.33.0
+python_version: "3.12"
+app_file: app.py
+license: mit
+hf_oauth: true
+hf_oauth_scopes:
+  - inference-api
+---
+
 # 🤖 Multi-Agent System Extractor & Executor
 
 Convert hand-drawn diagrams of multi-agent systems to JSON and execute them with CrewAI.
@@ -9,8 +24,8 @@ Convert hand-drawn diagrams of multi-agent systems to JSON and execute them with
 ## 🌟 Features
 
 - **📸 Image Upload or Camera Capture**: Upload hand-drawn diagrams or capture them directly with your webcam
-- **🔍 AI Extraction**: Use GPT-4o Vision to extract system structure from drawings
-- **⚙️ Agent Execution**: Run with CrewAI framework
+- **🔍 AI Extraction**: Use an open vision model (via Hugging Face) or GPT-4o to extract system structure from drawings
+- **⚙️ Agent Execution**: Run with CrewAI on Hugging Face or OpenAI models
 - **📊 Observability**: Track execution metrics and logs
 - **💾 Export Data**: Download extracted JSON and execution logs
 
@@ -22,14 +37,17 @@ Convert hand-drawn diagrams of multi-agent systems to JSON and execute them with
 pip install -r requirements.txt
 ```
 
-2. Set up API Key
+2. Set up a token or API key for the provider you want
 
 ```bash
-# Option 1: Environment variable
+# Hugging Face (token needs the "Make calls to Inference Providers" permission)
+export HF_TOKEN="hf_..."
+
+# OpenAI
 export OPENAI_API_KEY="sk-..."
 
-# Option 2: Use .env file
-echo "OPENAI_API_KEY=sk-..." > .env
+# Or put either one in a .env file
+echo "HF_TOKEN=hf_..." >> .env
 ```
 
 ### 3. Run the App
@@ -39,6 +57,22 @@ python app.py
 ```
 
 The app will be available at `http://localhost:7860`
+
+## 🤗 Deploy as a Hugging Face Space
+
+Creating a Gradio Space on CPU hardware requires [HF PRO](https://huggingface.co/docs/hub/spaces-overview) (or a Team/Enterprise org).
+
+```bash
+hf auth login
+hf repos create <user>/draw-multi-agent --type space --space-sdk gradio
+hf upload <user>/draw-multi-agent . --repo-type space \
+  --include app.py --include requirements.txt --include README.md \
+  --include LICENSE --include draw_agents.png
+```
+
+The `--include` list keeps your `.env` and logs out of the Space.
+
+Visitors sign in with Hugging Face (or paste a token) and pay for their own model calls. The app ignores `HF_TOKEN` and `OPENAI_API_KEY` secrets on a Space.
 
 ## 🤝 Contributing
 
