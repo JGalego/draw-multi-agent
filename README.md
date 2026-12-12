@@ -8,6 +8,7 @@ sdk_version: 6.33.0
 python_version: "3.12"
 app_file: app.py
 license: mit
+short_description: Turn a hand-drawn agent diagram into a CrewAI crew
 hf_oauth: true
 hf_oauth_scopes:
   - inference-api
@@ -60,12 +61,18 @@ The app will be available at `http://localhost:7860`
 
 ## 🤗 Deploy as a Hugging Face Space
 
-Creating a Gradio Space on CPU hardware requires [HF PRO](https://huggingface.co/docs/hub/spaces-overview) (or a Team/Enterprise org).
+The Space [`jgalego/draw-multi-agent`](https://huggingface.co/spaces/jgalego/draw-multi-agent) is declared in [Hugs-as-Code](https://github.com/JGalego/Hugs-as-Code) (`legacy/hf.yaml`), which creates it and sets its visibility. Its files are uploaded from this repo.
+
+Create the Space, from a Hugs-as-Code checkout:
 
 ```bash
-hf auth login
-hf repos create <user>/draw-multi-agent --type space --space-sdk gradio
-hf upload <user>/draw-multi-agent . --repo-type space \
+uv run hfm.py apply --only jgalego/draw-multi-agent
+```
+
+Upload the app, from this repo:
+
+```bash
+uvx --from huggingface_hub hf upload jgalego/draw-multi-agent . --repo-type space \
   --include app.py --include requirements.txt --include README.md \
   --include LICENSE --include draw_agents.png
 ```
